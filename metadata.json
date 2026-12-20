@@ -1,0 +1,6 @@
+{
+  "name": "Sagarmatha Himal Darsan Boarding School",
+  "description": "Official portal of Sagarmatha Himal Darsan Boarding School featuring academics, admissions, notices, campus life, and an interactive online application.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
