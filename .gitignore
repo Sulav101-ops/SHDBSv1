@@ -1,0 +1,57 @@
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+dist/
+build/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Cache
+.cache/
+.vite/
+.eslintcache
+
+# Coverage
+coverage/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE and editor files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.user
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Local database files
+*.sqlite
+*.db
+
+# Deployment
+.netlify/
+.vercel/
+
+# TypeScript
+*.tsbuildinfo
