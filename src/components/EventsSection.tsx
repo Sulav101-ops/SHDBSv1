@@ -1,29 +1,59 @@
-import React, { useState } from 'react';
-import { Trophy, Calendar, MapPin, Sparkles, Music, Dumbbell, Flag, Users, Check } from 'lucide-react';
-import { EVENTS } from '../data/schoolData.ts';
+import React, { useState } from "react";
+import {
+  Trophy,
+  Calendar,
+  MapPin,
+  Sparkles,
+  Music,
+  Dumbbell,
+  Flag,
+  Users,
+  Check,
+} from "lucide-react";
+import { EVENTS } from "../data/schoolData.ts";
 
 export const EventsSection: React.FC = () => {
-  const [filter, setFilter] = useState<string>('All');
+  const [filter, setFilter] = useState<string>("All");
 
-  const categories = ['All', 'Sports', 'Cultural', 'Academic', 'Competition'];
+  const categories = ["All", "Sports", "Cultural", "Academic", "Competition"];
 
-  const filteredEvents = filter === 'All'
-    ? EVENTS
-    : EVENTS.filter((e) => e.category === filter);
+  const filteredEvents =
+    filter === "All" ? EVENTS : EVENTS.filter((e) => e.category === filter);
 
   const ecaClubs = [
-    { name: 'Nepal Scouts Troop #24', desc: 'Outdoor survival, campcraft, community discipline & leadership drills.' },
-    { name: 'Junior Red Cross Circle', desc: 'First-aid training, emergency readiness, blood donation advocacy & health camps.' },
-    { name: 'Robotics & Coding Guild', desc: 'Hands-on micro-controller programming, electronics, and logic challenges.' },
-    { name: 'Literary & Debating Society', desc: 'Bilingual English and Nepali elocution, extempore, and MUN simulations.' },
-    { name: 'Music & Himalayan Folk Arts', desc: 'Traditional instruments (Madal, Flute, Sarangi) and contemporary choral vocals.' },
-    { name: 'Eco Club & Green Volunteers', desc: 'Organic rooftop kitchen garden, clean valley drives & biodiversity monitoring.' },
+    {
+      name: "Nepal Scouts Troop #24",
+      desc: "Outdoor survival, campcraft, community discipline & leadership drills.",
+    },
+    {
+      name: "Junior Red Cross Circle",
+      desc: "First-aid training, emergency readiness, blood donation advocacy & health camps.",
+    },
+    {
+      name: "Robotics & Coding Guild",
+      desc: "Hands-on micro-controller programming, electronics, and logic challenges.",
+    },
+    {
+      name: "Literary & Debating Society",
+      desc: "Bilingual English and Nepali elocution, extempore, and MUN simulations.",
+    },
+    {
+      name: "Music & Himalayan Folk Arts",
+      desc: "Traditional instruments (Madal, Flute, Sarangi) and contemporary choral vocals.",
+    },
+    {
+      name: "Eco Club & Green Volunteers",
+      desc: "Organic rooftop kitchen garden, clean valley drives & biodiversity monitoring.",
+    },
   ];
 
   return (
-    <section id="events" className="py-20 bg-slate-50 border-b border-slate-200">
+    <section
+      id="events"
+      className="py-20 bg-slate-50 border-b border-slate-200"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        {/* Section Header */}
+        {/* Sections Header */}
         <div className="max-w-3xl mb-12">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky-700 mb-2">
             <span>Life at Sagarmatha</span>
@@ -34,7 +64,10 @@ export const EventsSection: React.FC = () => {
             Vibrant Sports, Competitions & Celebrations
           </h2>
           <p className="mt-4 text-base text-slate-600 leading-relaxed">
-            Education transcends textbooks. Our vibrant spectrum of athletic competitions, Himalayan cultural festivals, science Olympiads, and student-run clubs nurture confidence, resilience, and lifelong camaraderie.
+            Education transcends textbooks. Our vibrant spectrum of athletic
+            competitions, Himalayan cultural festivals, science Olympiads, and
+            student-run clubs nurture confidence, resilience, and lifelong
+            camaraderie.
           </p>
         </div>
 
@@ -46,8 +79,8 @@ export const EventsSection: React.FC = () => {
               onClick={() => setFilter(cat)}
               className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all ${
                 filter === cat
-                  ? 'bg-white text-sky-900 shadow-xs font-bold'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? "bg-white text-sky-900 shadow-xs font-bold"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               {cat}
@@ -92,15 +125,22 @@ export const EventsSection: React.FC = () => {
                     </div>
                   )}
 
-                  <h3 className="text-xl font-bold text-slate-900 font-display mb-2">{evt.title}</h3>
+                  <h3 className="text-xl font-bold text-slate-900 font-display mb-2">
+                    {evt.title}
+                  </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
                     {evt.description}
                   </p>
 
                   <div className="space-y-1.5 pt-3 border-t border-slate-100">
-                    <span className="text-xs font-bold text-slate-900 block mb-1">Key Event Features:</span>
+                    <span className="text-xs font-bold text-slate-900 block mb-1">
+                      Key Event Features:
+                    </span>
                     {evt.highlights.map((h, i) => (
-                      <div key={i} className="flex items-center gap-2 text-xs text-slate-600">
+                      <div
+                        key={i}
+                        className="flex items-center gap-2 text-xs text-slate-600"
+                      >
                         <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                         <span>{h}</span>
                       </div>
@@ -110,9 +150,12 @@ export const EventsSection: React.FC = () => {
 
                 <div className="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                   <span className="flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-slate-400" /> {evt.location}
+                    <MapPin className="w-3.5 h-3.5 text-slate-400" />{" "}
+                    {evt.location}
                   </span>
-                  <span className="font-mono text-sky-700 font-medium">{evt.time}</span>
+                  <span className="font-mono text-sky-700 font-medium">
+                    {evt.time}
+                  </span>
                 </div>
               </div>
             </div>
@@ -130,7 +173,8 @@ export const EventsSection: React.FC = () => {
               Where Talents Find Their Voice
             </h3>
             <p className="mt-2 text-sm text-slate-600">
-              Every student is encouraged to participate in at least one club, fostering lifelong leadership skills and self-expression.
+              Every student is encouraged to participate in at least one club,
+              fostering lifelong leadership skills and self-expression.
             </p>
           </div>
 
@@ -140,9 +184,15 @@ export const EventsSection: React.FC = () => {
                 key={idx}
                 className="p-5 rounded-xl border border-slate-200/90 bg-slate-50/70 hover:bg-sky-50/40 hover:border-sky-300 transition-all"
               >
-                <div className="text-xs font-mono font-bold text-sky-600 mb-1">ECA · 0{idx + 1}</div>
-                <h4 className="font-bold text-slate-900 text-base mb-1.5">{club.name}</h4>
-                <p className="text-xs text-slate-600 leading-relaxed">{club.desc}</p>
+                <div className="text-xs font-mono font-bold text-sky-600 mb-1">
+                  ECA · 0{idx + 1}
+                </div>
+                <h4 className="font-bold text-slate-900 text-base mb-1.5">
+                  {club.name}
+                </h4>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {club.desc}
+                </p>
               </div>
             ))}
           </div>
